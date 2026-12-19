@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
+import { LanguageButton } from "../atoms/LanguageButton";
 import { Logo } from "../atoms/Logo";
 import { ThemeButton } from "../atoms/ThemeButton";
 import { NavMenu } from "../molecules/NavMenu";
+import { useLanguage } from "../../i18n/languageContext";
+import { translations } from "../../i18n/translations";
 import "./header.css";
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { lang } = useLanguage();
+  const t = translations[lang].nav;
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -35,13 +40,14 @@ export const Header = () => {
 
           <div className="header-actions">
             <a href="#contact" className="header-contact">
-              Contáctame
+              {t.contact}
             </a>
+            <LanguageButton />
             <ThemeButton />
             <button
               type="button"
               className="menu-toggle"
-              aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-label={isMenuOpen ? t.closeMenu : t.openMenu}
               aria-expanded={isMenuOpen}
               aria-controls="primary-navigation"
               onClick={() => setIsMenuOpen((open) => !open)}
@@ -60,7 +66,7 @@ export const Header = () => {
         <button
           type="button"
           className="nav-backdrop"
-          aria-label="Cerrar menú"
+          aria-label={t.closeMenu}
           onClick={() => setIsMenuOpen(false)}
         />
       )}

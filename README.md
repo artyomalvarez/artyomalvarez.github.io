@@ -28,4 +28,3 @@ npm run preview
 
 - El CV público debe vivir en `public/docs/cv-juan-jose-alvarez.pdf`.
 - Las capturas de proyectos van en `public/img/projects/<id>.png`.
-- ALTEA todavía no tiene URLs de repo ni demo.

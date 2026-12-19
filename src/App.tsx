@@ -6,12 +6,17 @@ import { Header } from "./components/organisms/Header";
 import { Hero } from "./components/organisms/Hero";
 import { Projects } from "./components/organisms/Projects";
 import { Skills } from "./components/organisms/Skills";
+import { useLanguage } from "./i18n/languageContext";
+import { translations } from "./i18n/translations";
 
 function App() {
+  const { lang } = useLanguage();
+  const t = translations[lang];
+
   return (
     <>
       <a className="skip-link" href="#contenido">
-        Saltar al contenido
+        {t.meta.skipLink}
       </a>
       <Header />
       <main id="contenido" tabIndex={-1}>

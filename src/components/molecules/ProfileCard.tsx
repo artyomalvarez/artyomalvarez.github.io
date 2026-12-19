@@ -1,21 +1,19 @@
+import { useLanguage } from "../../i18n/languageContext";
+import { translations } from "../../i18n/translations";
 import "./profile-card.css";
 
-const facts = [
-  { label: "Enfoque", value: "Backend C# / .NET" },
-  { label: "Ahora", value: "Firmeza · Product Owner" },
-  { label: "Disponibilidad", value: "Junior / prácticas" },
-  { label: "Ubicación", value: "Barranquilla, CO" },
-];
-
 export const ProfileCard = () => {
+  const { lang } = useLanguage();
+  const t = translations[lang].about.profileCard;
+
   return (
-    <aside className="profile-card" aria-label="Perfil profesional">
-      <p className="profile-card-kicker">Perfil profesional</p>
+    <aside className="profile-card" aria-label={t.ariaLabel}>
+      <p className="profile-card-kicker">{t.kicker}</p>
       <h3 className="profile-card-name">Juan José Alvarez Manjarrez</h3>
-      <p className="profile-card-role">Backend junior · C# / .NET</p>
+      <p className="profile-card-role">{t.role}</p>
 
       <dl className="profile-card-facts">
-        {facts.map((fact) => (
+        {t.facts.map((fact) => (
           <div key={fact.label} className="profile-card-fact">
             <dt>{fact.label}</dt>
             <dd>{fact.value}</dd>

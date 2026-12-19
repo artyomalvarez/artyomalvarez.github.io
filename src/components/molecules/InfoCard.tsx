@@ -30,15 +30,23 @@ const tagColorMap: Record<string, string> = {
   "Node.js": "#a855f7",
   "Mise en place": "#64748b",
   "Técnico": "#eab308",
+  "Technical degree": "#eab308",
   "En curso": "#3b82f6",
+  "In progress": "#3b82f6",
   "SQL Server": "#0ea5e9",
   "Git": "#f43f5e",
   "Excel Operativo": "#10b981",
+  "Operational Excel": "#10b981",
   "Control de Inventario": "#ea580c",
+  "Inventory Control": "#ea580c",
   "Trazabilidad de Merma": "#f59e0b",
+  "Waste Tracking": "#f59e0b",
   "Gestión de Procesos": "#8b5cf6",
+  "Process Management": "#8b5cf6",
   "Estandarización": "#eab308",
+  "Standardization": "#eab308",
   "Trabajo bajo presión": "#f97316",
+  "Working under pressure": "#f97316",
 };
 
 const defaultPalette = [

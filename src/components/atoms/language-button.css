@@ -1,0 +1,40 @@
+.lang-button {
+  height: 42px;
+  padding: 0 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-primary-light);
+  color: var(--text-main);
+}
+
+.lang-button-icon {
+  font-size: 0.88rem;
+  color: var(--color-primary-light);
+}
+
+[data-theme="light"] .lang-button-icon {
+  color: var(--color-primary);
+}
+
+.lang-button .is-active {
+  color: var(--text-main);
+}
+
+.lang-sep {
+  opacity: 0.45;
+  font-weight: 500;
+}

@@ -1,13 +1,6 @@
+import { useLanguage } from "../../i18n/languageContext";
+import { translations } from "../../i18n/translations";
 import "./nav-menu.css";
-
-const links = [
-  { href: "#inicio", label: "Inicio" },
-  { href: "#about", label: "Sobre mí" },
-  { href: "#projects", label: "Proyectos" },
-  { href: "#skills", label: "Habilidades" },
-  { href: "#experience", label: "Experiencia" },
-  { href: "#contact", label: "Contacto" },
-];
 
 type NavMenuProps = {
   isOpen: boolean;
@@ -15,14 +8,26 @@ type NavMenuProps = {
 };
 
 export const NavMenu = ({ isOpen, onNavigate }: NavMenuProps) => {
+  const { lang } = useLanguage();
+  const t = translations[lang].nav;
+
+  const links = [
+    { href: "#inicio", label: t.links.inicio },
+    { href: "#about", label: t.links.about },
+    { href: "#projects", label: t.links.projects },
+    { href: "#skills", label: t.links.skills },
+    { href: "#experience", label: t.links.experience },
+    { href: "#contact", label: t.links.contact },
+  ];
+
   return (
     <nav
       id="primary-navigation"
       className={`nav-shell${isOpen ? " is-open" : ""}`}
-      aria-label="Principal"
+      aria-label={t.ariaLabel}
     >
       <button type="button" className="nav-close" onClick={onNavigate}>
-        Cerrar
+        {t.close}
       </button>
       <ul className="nav-menu">
         {links.map((link) => (

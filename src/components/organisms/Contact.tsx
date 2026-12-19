@@ -1,3 +1,5 @@
+import { useLanguage } from "../../i18n/languageContext";
+import { translations } from "../../i18n/translations";
 import "./contact.css";
 
 const linkedInUrl =
@@ -6,21 +8,25 @@ const githubUrl = "https://github.com/artyomalvarez";
 const mailUrl = "mailto:alvarezmanjarrezjuanjose@gmail.com";
 
 export const Contact = () => {
+  const { lang } = useLanguage();
+  const t = translations[lang].contact;
+
   return (
     <section className="section contact" id="contact">
-      <p className="section-kicker">Contacto</p>
-      <h2 className="section-title">¿Buscas un junior de backend?</h2>
+      <p className="section-kicker">{t.kicker}</p>
+      <h2 className="section-title">{t.title}</h2>
 
       <div className="contact-card">
         <p className="contact-card-text">
-          Estoy abierto a <strong>prácticas o un rol junior</strong> en C# y .NET, en Barranquilla
-          o remoto. Hoy soy Product Owner de Firmeza en Riwi. Escríbeme o hablemos por LinkedIn.
+          {t.bodyBefore}
+          <strong>{t.bodyStrong}</strong>
+          {t.bodyAfter}
         </p>
 
         <div className="contact-channels">
           <a href={mailUrl} className="contact-channel-btn is-mail">
             <img src="/icons/Gmail_white.png" alt="" />
-            <span>Escríbeme</span>
+            <span>{t.emailBtn}</span>
           </a>
           <a
             href={linkedInUrl}
@@ -35,17 +41,17 @@ export const Contact = () => {
 
         <ul className="contact-meta-list">
           <li>
-            <strong>Email:</strong>{" "}
+            <strong>{t.meta.emailLabel}</strong>{" "}
             <a href={mailUrl}>alvarezmanjarrezjuanjose@gmail.com</a>
           </li>
           <li>
-            <strong>Ubicación:</strong> Barranquilla, Atlántico, Colombia
+            <strong>{t.meta.locationLabel}</strong> {t.meta.locationValue}
           </li>
           <li>
-            <strong>Idiomas:</strong> Español (nativo) · Inglés (A2)
+            <strong>{t.meta.languagesLabel}</strong> {t.meta.languagesValue}
           </li>
           <li>
-            <strong>Enfoque:</strong> Backend C# / .NET · ASP.NET · EF Core
+            <strong>{t.meta.focusLabel}</strong> {t.meta.focusValue}
           </li>
         </ul>
       </div>
@@ -57,7 +63,7 @@ export const Contact = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="is-linkedin"
-            aria-label="Perfil de LinkedIn de Juan José Alvarez"
+            aria-label={t.linkedinAria}
           >
             <img src="/icons/LinkedIN_white.svg" alt="" />
           </a>
@@ -66,7 +72,7 @@ export const Contact = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="is-github"
-            aria-label="GitHub de artyomalvarez"
+            aria-label={t.githubAria}
           >
             <img src="/icons/Github_white.png" alt="" />
           </a>

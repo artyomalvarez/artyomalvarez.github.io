@@ -1,21 +1,28 @@
 // src/components/molecules/TechCard.tsx
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import "./tech-card.css";
 
 interface TechCardProps {
   name: string;
   icon: ReactNode;
-  isComingSoon?: boolean;
+  color?: string;
+  isExploring?: boolean;
 }
 
-export const TechCard = ({ name, icon, isComingSoon }: TechCardProps) => {
+export const TechCard = ({ name, icon, color, isExploring }: TechCardProps) => {
+  const style = color
+    ? ({ "--skill-color": color } as CSSProperties)
+    : undefined;
+
   return (
-    <div className={`tech-card ${isComingSoon ? "is-coming-soon" : ""}`.trim()}>
-      {isComingSoon && (
-        <span className="tech-card-badge-soon">Próximamente</span>
-      )}
-      <div className="tech-card-icon">{icon}</div>
-      <span className="tech-card-name">{name}</span>
+    <div
+      className={`tech-pill${isExploring ? " is-exploring" : ""}`}
+      style={style}
+    >
+      <span className="tech-pill-icon" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="tech-pill-name">{name}</span>
     </div>
   );
 };

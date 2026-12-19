@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { toggleTheme, type Theme } from "../../theme";
+import { useLanguage } from "../../i18n/languageContext";
+import { translations } from "../../i18n/translations";
 import "./theme-button.css";
 
 function readTheme(): Theme {
@@ -8,12 +10,14 @@ function readTheme(): Theme {
 
 export const ThemeButton = () => {
   const [theme, setTheme] = useState<Theme>(readTheme);
+  const { lang } = useLanguage();
+  const labels = translations[lang].theme;
 
   return (
     <button
       type="button"
       className="theme-button"
-      aria-label={theme === "dark" ? "Activar modo claro" : "Activar modo oscuro"}
+      aria-label={theme === "dark" ? labels.toLight : labels.toDark}
       onClick={() => setTheme(toggleTheme(theme))}
     >
       {theme === "dark" ? (

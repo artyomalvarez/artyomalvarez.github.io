@@ -1,14 +1,20 @@
 import { InfoCard } from "../molecules/InfoCard";
-import { experiences } from "../../data/experience";
+import { getExperiences } from "../../data/experience";
+import { useLanguage } from "../../i18n/languageContext";
+import { translations } from "../../i18n/translations";
 import "./experience-list.css";
 
 export const ExperienceList = () => {
+  const { lang } = useLanguage();
+  const t = translations[lang].experience;
+  const localizedExperiences = getExperiences(lang);
+
   return (
     <section className="section" id="experience">
-      <p className="section-kicker">Trayectoria</p>
-      <h2 className="section-title">Experiencia operativa</h2>
+      <p className="section-kicker">{t.kicker}</p>
+      <h2 className="section-title">{t.title}</h2>
       <div className="experience-grid">
-        {experiences.map((exp) => (
+        {localizedExperiences.map((exp) => (
           <InfoCard
             key={exp.id}
             title={exp.role}

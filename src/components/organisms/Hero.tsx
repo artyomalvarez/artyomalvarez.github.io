@@ -1,31 +1,40 @@
 import { TechBadge } from "../atoms/TechBadge";
 import { HeroButtons } from "../molecules/HeroButtons";
+import { useLanguage } from "../../i18n/languageContext";
+import { translations } from "../../i18n/translations";
 import "./hero.css";
 
 export const Hero = () => {
+  const { lang } = useLanguage();
+  const t = translations[lang].hero;
+
   return (
     <section className="hero" id="inicio">
       <div className="hero-text">
-        <p className="hero-badge">Backend junior · C# / .NET</p>
+        <p className="hero-badge">{t.badge}</p>
         <h1>
           Juan José
           <span>Alvarez Manjarrez</span>
         </h1>
-        <p className="hero-lead">Aprendo construyendo soluciones a problemas reales.</p>
+        <p className="hero-lead">{t.lead}</p>
         <p className="hero-p">
-          De Barranquilla. Me formo en <strong>C#, .NET y ASP.NET</strong> en Riwi. Busco prácticas
-          o un primer rol junior, en la ciudad o remoto.
+          {t.bioBeforeStack}
+          <strong>{t.bioStack}</strong>
+          {t.bioMid}
+          <strong>{t.bioAppSec}</strong>
+          {t.bioAfter}
         </p>
         <div className="hero-tags">
           <TechBadge variant="blue">C# · .NET</TechBadge>
           <TechBadge variant="purple">ASP.NET · EF Core</TechBadge>
+          <TechBadge variant="yellow">AppSec · DevSecOps</TechBadge>
           <TechBadge variant="green">Product Owner</TechBadge>
           <TechBadge variant="orange">Barranquilla, CO</TechBadge>
         </div>
         <HeroButtons />
         <p className="hero-availability">
           <span className="hero-availability-dot" aria-hidden="true" />
-          Disponible para junior / prácticas
+          {t.availability}
         </p>
       </div>
 
@@ -33,7 +42,7 @@ export const Hero = () => {
         <figure className="hero-frame">
           <img
             src="/img/juan-jose.jpg"
-            alt="Retrato profesional de Juan José Alvarez Manjarrez, desarrollador de software en Barranquilla"
+            alt={t.portraitAlt}
             width={1067}
             height={1600}
           />
@@ -41,7 +50,7 @@ export const Hero = () => {
             <span>Juan José Alvarez</span>
             <span className="hero-frame-status">
               <span className="hero-availability-dot" aria-hidden="true" />
-              Disponible
+              {t.statusAvailable}
             </span>
           </figcaption>
         </figure>
